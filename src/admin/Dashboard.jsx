@@ -1,0 +1,3 @@
+import { Box,Card,CardContent,Container,Typography } from "@mui/material"; import Navbar from "../components/Navbar"; import Footer from "../components/Footer";
+function Dashboard(){const stats=[["120","Products"],["35","Orders"],["85","Users"],["$12000","Revenue"]];return <><Navbar/><Container sx={{py:5}}><Typography variant="h3">Admin Dashboard</Typography><Box sx={{display:"grid",gridTemplateColumns:{xs:"1fr",sm:"repeat(2,1fr)",lg:"repeat(4,1fr)"},gap:3,mt:4}}>{stats.map(([value,label])=><Card key={label}><CardContent sx={{textAlign:"center",p:4}}><Typography variant="h4" fontWeight={800}>{value}</Typography><Typography color="text.secondary">{label}</Typography></CardContent></Card>)}</Box></Container><Footer/></>}
+export default Dashboard;

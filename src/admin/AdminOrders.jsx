@@ -1,0 +1,3 @@
+import { useEffect,useState } from "react"; import { Card,CardContent,Container,Stack,Typography } from "@mui/material"; import { getOrders } from "../api/adminApi";
+function AdminOrders(){const[orders,setOrders]=useState([]);useEffect(()=>{(async()=>{try{const data=await getOrders();setOrders(data.response||[])}catch(e){console.error(e)}})()},[]);return <Container sx={{py:5}}><Typography variant="h4" mb={3}>Orders</Typography><Stack spacing={2}>{orders.map(o=><Card key={o.id}><CardContent><Typography>Order #{o.id}</Typography></CardContent></Card>)}</Stack></Container>}
+export default AdminOrders;
